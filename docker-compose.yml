@@ -1,0 +1,12 @@
+services:
+  rag:
+    build: .
+    env_file: .env
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./secrets:/srv/secrets:ro
+      - rag-data:/srv/data
+    restart: unless-stopped
+volumes:
+  rag-data:
