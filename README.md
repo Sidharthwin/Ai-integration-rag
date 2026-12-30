@@ -11,6 +11,9 @@ POST /ask  {"query": "What is the hotel limit for grade G7 in a Tier 2 city?"}
 
 More examples are in [docs/sample_outputs.md](docs/sample_outputs.md).
 
+## Demo Video Link -:
+Link -> https://drive.google.com/file/d/1Xlqb9Vs4u8OJ4TN29W58uoLm_9XM84yO/view?usp=sharing
+
 ## Try it without Google (2 minutes)
 
 You need Python 3.11 or newer. Tesseract is needed only for scanned PDFs (`apt install tesseract-ocr`, `brew install tesseract`, or the [Windows installer](https://github.com/UB-Mannheim/tesseract/wiki)).
