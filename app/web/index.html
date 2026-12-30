@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drive RAG</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23143d33'/%3E%3Cpath d='M7 11h18M7 21h11' stroke='%23fff' stroke-width='2.5'/%3E%3Cpath d='M6 16h20' stroke='%23ffe04a' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside id="library" aria-label="Documents">
+    <div class="library-top">
+      <h1>Drive RAG</h1>
+      <button id="close-library" class="quiet narrow-only" type="button">Close</button>
+    </div>
+
+    <div class="sync">
+      <button id="sync" type="button">Sync Drive</button>
+      <p id="sync-status" role="status"></p>
+    </div>
+
+    <nav id="documents" aria-label="Choose where to search"></nav>
+
+    <button id="key-open" class="quiet" type="button">Enter admin key</button>
+  </aside>
+  <div id="shade" hidden></div>
+
+  <main>
+    <header class="narrow-only">
+      <button id="open-library" type="button" aria-controls="library" aria-expanded="false">Documents</button>
+    </header>
+
+    <div id="scroll">
+      <div id="empty">
+        <h2>Ask your Drive a question</h2>
+        <p id="empty-text"></p>
+        <ul id="suggestions"></ul>
+      </div>
+      <div id="thread" aria-live="polite"></div>
+    </div>
+
+    <form id="ask">
+      <div class="scope">
+        <p id="scope"></p>
+        <label id="older-label"><input id="older" type="checkbox"> Include replaced versions</label>
+      </div>
+      <div class="ask-row">
+        <label class="sr-only" for="query">Your question</label>
+        <textarea id="query" rows="1" maxlength="2000" placeholder="What is our refund policy?"></textarea>
+        <button id="send" type="submit">Ask</button>
+      </div>
+    </form>
+  </main>
+
+  <dialog id="key-dialog" aria-labelledby="key-title">
+    <form id="key-form">
+      <h2 id="key-title">Admin key</h2>
+      <p>Unlocks restricted folders, and syncing if this server requires a key for it. It is the ADMIN_API_KEY from the server's .env file, and it is forgotten when you close this tab.</p>
+      <label for="key">Key</label>
+      <input id="key" type="password" autocomplete="off" required>
+      <p id="key-error" class="error" role="alert"></p>
+      <div class="buttons">
+        <button id="key-cancel" class="quiet" type="button">Cancel</button>
+        <button type="submit">Use key</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
